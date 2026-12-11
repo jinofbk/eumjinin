@@ -14,7 +14,7 @@ function Reservation() {
           <Link to="/" className="back-link">← 홈으로</Link>
           <h1 className="section-title">연습실 예약</h1>
           <p className="section-sub">
-            {rehearsalRooms.length === 0 ? '연습 공간 확정 후 예약을 시작합니다.' : <>音眞人의 연습 공간을 자유롭게 예약하세요.<br />멤버라면 누구나 이용할 수 있습니다.</>}
+            {rehearsalRooms.length === 0 ? '연습 공간 확정 후 예약을 시작합니다.' : <>K밴드의 연습 공간을 자유롭게 예약하세요.<br />멤버라면 누구나 이용할 수 있습니다.</>}
           </p>
         </div>
 
@@ -23,7 +23,7 @@ function Reservation() {
             <span className="resv-notice-icon"><WrenchIcon /></span>
             <div>
               <strong>연습실은 준비 중입니다</strong>
-              <p>운영 공간이 확정되면 이곳에서 예약을 받습니다. 공연은 Art Hall K에서 진행됩니다.</p>
+              <p>운영 공간이 확정되면 이곳에서 예약을 받습니다.</p>
             </div>
           </div>
         )}

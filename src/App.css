@@ -141,10 +141,14 @@ main { padding-top: 64px; }
   align-items: center;
 }
 
-.navbar-logo-img {
-  height: 1.8rem;
-  width: auto;
+/* 글자 로고(12-11, 音眞人 그림 대신). 로고 그림이 생기면 img로 되돌릴 것 */
+.navbar-logo-text {
   display: block;
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #F2E205;
+  letter-spacing: -0.02em;
 }
 
 .navbar-logo {
@@ -664,7 +668,7 @@ main { padding-top: 64px; }
 .ab-kicker { margin: 0 0 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #6d6d76; }
 .ab-title { margin: 0; max-width: 18ch; font-family: 'Hahmlet', serif; font-weight: 700; font-size: clamp(34px, 5.4vw, 64px); line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; }
 .ab-title em { font-style: normal; background: linear-gradient(transparent 60%, #F2E205 60%); }
-.ab-row { margin-top: 72px; padding-top: 28px; border-top: 1px solid #15151a; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 150px; gap: 32px; align-items: start; }
+.ab-row { margin-top: 72px; padding-top: 28px; border-top: 1px solid #15151a; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
 .ab-row h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
 .ab-row p { margin: 0; color: #6d6d76; font-size: 15px; }
 .ab-cert { margin: 0; display: flex; flex-direction: column; gap: 10px; }

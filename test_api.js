@@ -322,7 +322,7 @@ async function main() {
   if (fs.existsSync(path.join(__dirname, 'build'))) {
     h = await page('/about/history');
     assert.equal(h.status, 200);
-    assert.ok(h.text.includes('<title>연혁 — 음진인 협동조합</title>'), '페이지별 title');
+    assert.ok(h.text.includes('<title>연혁 — K밴드</title>'), '페이지별 title');
     assert.ok(h.text.includes('content="https://kband.co.kr/about/history"'), '페이지별 og:url');
     assert.equal(h.pb, null, 'X-Powered-By 숨김');
     assert.equal((await page('/about/history/')).status, 200, '끝 슬래시 허용');

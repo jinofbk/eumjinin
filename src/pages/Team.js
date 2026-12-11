@@ -4,7 +4,7 @@ import { fmt } from './Schedule';
 import { YoutubeIcon, InstagramIcon } from '../components/Icons';
 import ConsentCheck, { AgeCheck } from '../components/ConsentCheck';
 
-const SUFFIX = ' — 음진인 협동조합';
+const SUFFIX = ' — K밴드';
 // 서버가 state를 만들고 카카오 주소를 돌려줌. 돌아오면 서버가 갈 곳으로 보냄
 async function kakaoLogin(body, onError) {
   const r = await fetch('/api/auth/kakao/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -63,7 +63,7 @@ export function TeamPage() {
             )}
             {t.events.length > 0 && (
               <>
-                <h2 className="schedule-heading">음진인 출연</h2>
+                <h2 className="schedule-heading">K밴드 출연</h2>
                 <div className="timeline-list">
                   {t.events.map(ev => (
                     <article className="timeline-item" key={ev.id}>

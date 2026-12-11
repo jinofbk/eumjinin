@@ -20,9 +20,9 @@ function Spaces() {
           <div className="sp-head">
             <div>
               <p className="sp-kicker">SPACES · 공간 안내</p>
-              <h2 className="sp-title">음진인의 무대</h2>
+              <h2 className="sp-title">K밴드의 무대</h2>
             </div>
-            <p>매달 정기 공연이 열리는 Art Hall K. 무대와 연습실은 더 준비하고 있습니다.</p>
+            <p>2026년 정기 공연을 열었던 Art Hall K. 다음 무대와 연습실은 정해지는 대로 안내드립니다.</p>
           </div>
         </Reveal>
 

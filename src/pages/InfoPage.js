@@ -1,9 +1,7 @@
 import { Fragment, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MapIcon } from '../components/Icons';
 import { Lightbox } from './SpaceDetail';
 import PAGES from '../data/pages.json';
-import spaces from '../data/spaces';
 
 // 'YYYY-MM-DD'(방문자 현지 날짜). 날짜 붙은 일정은 이걸로 "(예정)"·진행 중 여부가 저절로 바뀜
 const today = () => new Date().toLocaleDateString('sv-SE');
@@ -41,9 +39,10 @@ const YOUTH = {
 };
 
 // 프로젝트 연혁(/projects/overview) 항목. 5번째 칸 slug가 앵커(#slug)가 되고, 소개 연혁·공연 일정은 그리로 링크
-const NAMI_TEXT = '2026 남이섬 가을 음악 페스티벌 주최 (남이섬 에코스테이지, 10팀 경연 · 대상 무모한사람들)';
+// 주최는 음진인 협동조합이라 '주최'를 빼고 행사 사실만(12-11, 음진인 이름 삭제 + K밴드 이력처럼 보이지 않게)
+const NAMI_TEXT = '2026 남이섬 가을 음악 페스티벌 (남이섬 에코스테이지, 10팀 경연 · 대상 무모한사람들)';
 const PROJECT_TIMELINE = [
-  ['매월', 'Art Hall K 정기 공연'],
+  ['2026. 01 ~ 11', 'Art Hall K 정기 공연'],
   ['2026. 06 ~ 08', '머니투데이 도전! 청춘가요제 예선·본선 Art Hall K 개최 (6.20 / 7.18 / 8.29)', undefined, YOUTH, 'youth2026'],
   ['2026. 10. 24', NAMI_TEXT, '2026-10-24', NAMI, 'nami2026'],
   ['2026. 10. 30', '마곡나루 공연', '2026-10-30', undefined, 'magok2026'],
@@ -57,7 +56,6 @@ export const PROJECT_LINKS = Object.fromEntries(
 // 예약·연습실·장비 항목은 연습실 확정 때까지 뺌(10-25)
 const FAQ = [
   { q: '멤버 신청 후 승인까지 얼마나 걸리나요?', a: '신청 접수 후 담당자가 검토하여 연락드립니다. 보통 2~3일 이내에 안내가 전달됩니다.' },
-  { q: 'Art Hall K 대관 문의를 할 수 있나요?', a: '대관 여부는 공간 운영 측에서 결정하며, 음진인은 요청을 전달해 드리는 위치입니다. 희망 일정과 함께 담당자(김인현 010-3099-6929)에게 문의해 주시면 확인 후 연락드립니다.' },
 ];
 
 // 제목·설명(title·desc)은 src/data/pages.json — 서버가 검색·공유 미리보기용 <title>·meta에도 씀
@@ -69,7 +67,7 @@ const pages = {
     points: [
       '초보자와 경험자가 자연스럽게 섞이는 열린 커뮤니티',
       '연습실, 공연장, 녹음 공간을 함께 활용하는 공유 모델',
-      '정기 공연과 프로젝트를 통한 실제 무대 경험',
+      '공연과 프로젝트를 통한 실제 무대 경험',
     ],
   },
   '/about/history': {
@@ -84,7 +82,6 @@ const pages = {
       ['2026. 01. 24', '행주산성 Art Hall K로 거점 이전, 첫 공연 (이후 매월 정기 모임 공연)'],
       ['2026. 06 ~ 08', '머니투데이 도전! 청춘가요제 예선·본선 Art Hall K 개최 (6.20 / 7.18 / 8.29)', undefined, YOUTH, 'youth2026'],
       ['2026. 08', '제2회 횡성 여름 음악 캠프'],
-      ['2026. 10. 08', '음진인 협동조합 설립 신고 (고양시)'],
       ['2026. 10. 17', '공식 홈페이지 kband.co.kr 개통'],
       ['2026. 10. 24', NAMI_TEXT, '2026-10-24', NAMI, 'nami2026'],
       ['2026. 10. 30', '마곡나루 공연', '2026-10-30', undefined, 'magok2026'],
@@ -92,8 +89,7 @@ const pages = {
   },
   '/about/location': {
     eyebrow: 'About',
-    lead: '공연장 Art Hall K는 행주산성 해찬송학김 건물 지하 1층에 있습니다. 연습실 주소와 교통 안내는 운영지가 확정되는 즉시 업데이트됩니다.',
-    location: true,
+    lead: '공연장과 연습실 주소, 교통 안내는 운영지가 확정되는 즉시 업데이트됩니다.',
     points: [
       '연습실: 대중교통 접근성을 우선 고려해 선정 진행 중',
       '악기 반입과 장비 이동이 쉬운 동선 확보 예정',
@@ -102,7 +98,7 @@ const pages = {
   },
   '/community/archive': {
     eyebrow: 'Community',
-    lead: '준비 중입니다. 정기 공연 영상부터 차례로 올라갑니다.',
+    lead: '준비 중입니다. 공연 영상부터 차례로 올라갑니다.',
     points: [
       '공연 포스터 및 현장 사진 아카이브',
       '합주곡 악보 및 참고 음원 링크',
@@ -112,7 +108,7 @@ const pages = {
   // 팀 목록은 아직 안 보여줌(10-31 결정: 소개 채운 팀이 거의 없음). 열 때는 서버 GET /api/teams 추가 후 이 항목을 목록 페이지로 교체
   '/community/teams': {
     eyebrow: 'Community',
-    lead: '공사 중입니다. 음진인 소속 팀 소개가 차례로 올라갑니다.',
+    lead: '공사 중입니다. K밴드 소속 팀 소개가 차례로 올라갑니다.',
     points: [
       '팀별 장르·소개·영상·채널 링크',
       '출연한 공연 이력',
@@ -121,7 +117,7 @@ const pages = {
   },
   '/community/board': {
     eyebrow: 'Community',
-    lead: '준비 중입니다. 열리기 전까지 합주·공연 모집은 정기 공연 현장에서 안내드립니다.',
+    lead: '준비 중입니다. 열리기 전까지 합주·공연 모집은 공연 현장에서 안내드립니다.',
     points: [
       '합주·공연 멤버 모집',
       '장비 대여 및 추천 정보 공유',
@@ -140,8 +136,7 @@ const pages = {
     eyebrow: 'Projects',
     // [문구, 마지막 날]. 그날이 지나면 목록에서 빠짐(연혁에는 남음)
     points: [
-      ['매월 Art Hall K 정기 공연'],
-      ['2026. 10. 24 2026 남이섬 가을 음악 페스티벌 (주최·주관, 남이섬 야외공연장 13~16시, 10팀, 무료 관람)', '2026-10-24'],
+      ['2026. 10. 24 2026 남이섬 가을 음악 페스티벌 (남이섬 야외공연장 13~16시, 10팀, 무료 관람)', '2026-10-24'],
       ['2026. 10. 30 마곡나루 공연', '2026-10-30'],
     ],
   },
@@ -200,44 +195,6 @@ function Album({ images, label }) {
   );
 }
 
-// 지도 임베드는 네이버 지도 API 키+외부 스크립트가 필요해서(외부 요청 0 원칙) 링크 카드로. 주소·지도 URL은 spaces.js의 Art Hall K가 단일 출처
-const hall = spaces.find((s) => s.id === 6);
-function LocationBlock() {
-  return (
-    <div className="location-block">
-      <a className="location-map" href={hall.mapUrl} target="_blank" rel="noopener noreferrer">
-        <span className="location-map-icon"><MapIcon /></span>
-        <strong>Art Hall K</strong>
-        <p>{hall.location}</p>
-        <span className="location-map-cta">네이버 지도에서 열기 ↗</span>
-      </a>
-      <div className="location-info">
-        <div className="location-row">
-          <strong>공연장</strong>
-          <span>Art Hall K — {hall.location}</span>
-        </div>
-        <div className="location-row">
-          <strong>주차</strong>
-          <span>건물 주차장 이용 가능 (약 60–70대)</span>
-        </div>
-        <div className="location-row">
-          <strong>대중교통</strong>
-          {/* 네이버 지도 길찾기 기준(2026-10). 가장 가까운 정류장은 행주초등학교(마을버스 011) */}
-          <span>{lines('경의중앙선 능곡역에서 마을버스 011 → 행주초등학교 하차, 도보 1분. 직행 1082·광역 9707은 맨돌 하차 후 도보 8분')}</span>
-        </div>
-        <div className="location-row">
-          <strong>연습실</strong>
-          <span>운영지 확정 후 공개 예정</span>
-        </div>
-        <div className="location-row">
-          <strong>입장</strong>
-          <span>정기 공연 무료 입장</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function InfoPage() {
   const location = useLocation();
   const path = pages[location.pathname] ? location.pathname : '/about/greeting';
@@ -260,7 +217,6 @@ function InfoPage() {
         {page.extra && <p className="info-lead" style={{ marginTop: 16 }}>{lines(page.extra)}</p>}
 
         {page.faq && <FaqAccordion />}
-        {page.location && <LocationBlock />}
 
         {points && (
           <div className="info-grid">

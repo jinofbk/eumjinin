@@ -81,7 +81,7 @@ function Home() {
           음악을 사랑하는<br />모든 이들을 위한 공간
         </h1>
         <p className="hero-desc">
-          음진인은 뮤지션들이 모이고, 연습하고, 무대에 서는<br />
+          K밴드는 뮤지션들이 모이고, 연습하고, 무대에 서는<br />
           커뮤니티 기반 음악 모임입니다.
         </p>
         <div className="hero-actions">
@@ -91,10 +91,6 @@ function Home() {
       </div>
       <div className="hero-stats">
         <AnimatedStat target={60} suffix="+" label="소속 밴드 수" />
-        <div className="stat">
-          <span className="stat-num">매월</span>
-          <span className="stat-label">정기 공연</span>
-        </div>
         <div className="stat">
           <span className="stat-num">∞</span>
           <span className="stat-label">음악의 가능성</span>

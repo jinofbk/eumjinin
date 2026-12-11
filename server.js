@@ -739,7 +739,7 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 // 첫 HTML에 페이지별 <title>·설명·og를 넣어 검색 결과·카톡 미리보기가 페이지마다 다르게. 본문은 여전히 JS가 그림
 const PAGES = require('./src/data/pages.json');
 const SITE = 'https://kband.co.kr';
-const SUFFIX = ' — 음진인 협동조합';
+const SUFFIX = ' — K밴드';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 function renderPage(tpl, key, p = PAGES[key]) {
   const title = !p ? '페이지를 찾을 수 없습니다' + SUFFIX : key === '/' ? p.title : p.title + SUFFIX;
@@ -770,11 +770,11 @@ if (fs.existsSync(BUILD_DIR)) {
     if (key === '/admin' || key.startsWith('/admin/'))
       return res.set('X-Robots-Tag', 'noindex').type('html').send(tpl);
     if (key.startsWith('/team-edit/') || key.startsWith('/team-invite/')) // 초대 링크 = 비밀 주소, 수정 화면도 공개 페이지가 아님. 색인 금지
-      return res.set('X-Robots-Tag', 'noindex').type('html').send(renderPage(tpl, key, { title: '팀 소개 수정', desc: '음진인 출연 팀 소개 수정' }));
+      return res.set('X-Robots-Tag', 'noindex').type('html').send(renderPage(tpl, key, { title: '팀 소개 수정', desc: 'K밴드 출연 팀 소개 수정' }));
     const tm = key.match(/^\/teams\/(\d+)$/);
     if (tm) { // 카톡·검색 미리보기에 팀 이름·소개
       const t = publicTeam(Number(tm[1]));
-      const p = t && { title: t.name, desc: [t.genre, t.intro.replace(/\s+/g, ' ').slice(0, 100)].filter(Boolean).join(' · ') || '음진인 공연 출연 팀' };
+      const p = t && { title: t.name, desc: [t.genre, t.intro.replace(/\s+/g, ' ').slice(0, 100)].filter(Boolean).join(' · ') || 'K밴드 공연 출연 팀' };
       return res.status(t ? 200 : 404).type('html').send(renderPage(tpl, key, p));
     }
     // 목록에 없는 주소는 404 상태로(화면은 앱의 NotFound). 검색엔진이 없는 페이지를 색인하지 않게

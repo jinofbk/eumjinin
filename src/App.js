@@ -49,12 +49,12 @@ function NotFound() {
 function pageTitle(path) {
   const k = path.replace(/\/+$/, '') || '/';
   if (k.startsWith('/teams/') || k.startsWith('/team-edit/') || k.startsWith('/team-invite/')) return null; // 팀 이름은 Team.js가 불러온 뒤 넣음
-  if (!PAGES[k]) return '페이지를 찾을 수 없습니다 — 음진인 협동조합';
-  return k === '/' ? PAGES[k].title : `${PAGES[k].title} — 음진인 협동조합`;
+  if (!PAGES[k]) return '페이지를 찾을 수 없습니다 — K밴드';
+  return k === '/' ? PAGES[k].title : `${PAGES[k].title} — K밴드`;
 }
 
 function Site() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false); // 스플래시 숨김(11-17, 음진인 로고라서). 새 로고 나오면 true로 되돌리고 서체 서브셋 다시 만들 것
   const { pathname } = useLocation();
   useEffect(() => { const t = pageTitle(pathname); if (t) document.title = t; }, [pathname]);
 
