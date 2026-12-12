@@ -10,7 +10,7 @@ const soonLabel = { stage: '무대 준비 중', rehearsal: '연습실 준비 중
 
 // 시안 A: 운영 중인 공간은 큰 카드, '준비중' 자리는 아래 점선 칸
 function Spaces() {
-  const open = spaces.filter((s) => s.name !== '준비중');
+  const open = spaces.filter((s) => s.name !== '준비중' && !s.past);
   const soon = spaces.filter((s) => s.name === '준비중');
 
   return (
@@ -22,7 +22,7 @@ function Spaces() {
               <p className="sp-kicker">SPACES · 공간 안내</p>
               <h2 className="sp-title">K밴드의 무대</h2>
             </div>
-            <p>2026년 정기 공연을 열었던 Art Hall K. 다음 무대와 연습실은 정해지는 대로 안내드립니다.</p>
+            <p>다음 무대와 연습실은 정해지는 대로 안내드립니다.</p>
           </div>
         </Reveal>
 

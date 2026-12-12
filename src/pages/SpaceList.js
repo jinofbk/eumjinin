@@ -58,7 +58,7 @@ function SpaceList() {
         </p>
         <h2 className="section-title">공간 안내</h2>
         <p className="section-sub">
-          2026년 정기 공연을 열었던 Art Hall K입니다. 다음 공간은 정해지는 대로 안내드립니다.
+          다음 공간은 정해지는 대로 안내드립니다.
         </p>
         <div className="filter-tabs">
           {FILTERS.map((f) => (
