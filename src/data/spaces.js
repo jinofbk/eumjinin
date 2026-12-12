@@ -11,7 +11,7 @@ const spaces = [
     id: 6,
     type: 'stage',
     name: 'Art Hall K',
-    past: true, // 지난 공연장: 기록(/spaces/6·공간 목록)엔 남기고 홈 "K밴드의 무대" 카드에선 뺌(12-12 사용자)
+    past: true, // K밴드가 더는 안 쓰는 공간(12-12 사용자): 홈 카드·/spaces 목록에서 뺌. 상세 /spaces/6 은 아직 남김
     capacity: 150,
     desc: '다목적 아트 홀로, 공연·전시 등 다양한 문화 행사를 수용할 수 있는 무대입니다.',
     tags: ['아트홀', '다목적', '공연', '조명', '영상'],

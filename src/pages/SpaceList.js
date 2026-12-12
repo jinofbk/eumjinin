@@ -45,6 +45,7 @@ function SpaceList() {
   const [filter, setFilter] = useState('전체');
 
   const filtered = spaces.filter((s) => {
+    if (s.past) return false;
     if (filter === '전체') return true;
     if (filter === '무대') return s.type === 'stage';
     return s.type === 'rehearsal';
