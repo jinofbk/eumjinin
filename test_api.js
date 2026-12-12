@@ -328,6 +328,7 @@ async function main() {
     assert.equal((await page('/about/history/')).status, 200, '끝 슬래시 허용');
     assert.equal((await page('/no-such-page')).status, 404, '없는 주소 404');
     assert.equal((await page('/spaces/1')).status, 404, '준비중 공간 404');
+    assert.equal((await page('/spaces/6')).status, 404, '삭제한 공간(Art Hall K) 404');
     assert.equal((await page('/admin')).robots, 'noindex', '관리자 화면 색인 금지');
     assert.equal((await page(`/team-invite/${'a'.repeat(32)}`)).robots, 'noindex', '초대 링크 색인 금지');
     assert.equal((await page(`/team-edit/${other}`)).robots, 'noindex', '팀 수정 화면 색인 금지');

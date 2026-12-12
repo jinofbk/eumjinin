@@ -2,21 +2,9 @@ import { Fragment, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import spaces from '../data/spaces';
 
-// 원본(2000px)은 라이트박스, thumbs/(800px, make_thumbs.py 산출)는 갤러리 격자용
-import hallk1 from '../assets/hallk1.webp';
-import hallk2 from '../assets/hallk2.webp';
-import hallk3 from '../assets/hallk3.webp';
-import hallk4 from '../assets/hallk4.webp';
-import hallk5 from '../assets/hallk5.webp';
-import hallk1t from '../assets/thumbs/hallk1.webp';
-import hallk2t from '../assets/thumbs/hallk2.webp';
-import hallk3t from '../assets/thumbs/hallk3.webp';
-import hallk4t from '../assets/thumbs/hallk4.webp';
-import hallk5t from '../assets/thumbs/hallk5.webp';
-
-const SPACE_IMAGES = {
-  6: { full: [hallk1, hallk2, hallk3, hallk4, hallk5], thumb: [hallk1t, hallk2t, hallk3t, hallk4t, hallk5t] },
-};
+// 공간 id: { full: 원본(2000px, 라이트박스), thumb: thumbs/(800px, make_thumbs.py 산출, 갤러리 격자) }
+// Art Hall K(6)는 12-12 삭제(K밴드가 더는 안 쓰는 공간). 공연 기록은 InfoPage 활동 이력에 남음
+const SPACE_IMAGES = {};
 
 const kicker = { stage: 'STAGE · 공연장', rehearsal: 'REHEARSAL · 연습실' };
 const pad = (n) => String(n).padStart(2, '0');

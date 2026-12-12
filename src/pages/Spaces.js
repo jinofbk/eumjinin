@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
 import spaces from '../data/spaces';
 import Reveal from '../components/Reveal';
-import hallk1 from '../assets/thumbs/hallk1.webp';
 
-// 홈 섹션 대표 사진 (800px 썸네일)
-const COVER = { 6: hallk1 };
+// 홈 섹션 대표 사진 (공간 id: 800px 썸네일)
+const COVER = {};
 const kicker = { stage: 'STAGE · 공연장', rehearsal: 'REHEARSAL · 연습실' };
 const soonLabel = { stage: '무대 준비 중', rehearsal: '연습실 준비 중' };
 
 // 시안 A: 운영 중인 공간은 큰 카드, '준비중' 자리는 아래 점선 칸
 function Spaces() {
-  const open = spaces.filter((s) => s.name !== '준비중' && !s.past);
+  const open = spaces.filter((s) => s.name !== '준비중');
   const soon = spaces.filter((s) => s.name === '준비중');
 
   return (
